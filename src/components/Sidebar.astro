@@ -1,0 +1,47 @@
+---
+import { SOCIALS } from "../config/site";
+import profileImage from "../../images/profile.jpg";
+
+interface Props {
+  name: string;
+  avatar: string;
+  shortBio: string;
+  institution: string;
+  location: string;
+}
+
+const { name, shortBio, institution, location } = Astro.props;
+---
+
+<aside class="sidebar">
+  <div class="profile">
+    <img
+      class="profile-photo"
+      src={profileImage.src}
+      width="176"
+      height="176"
+      alt={`Portrait of ${name}`}
+      loading="eager"
+    />
+    <div class="profile-copy">
+      <h1>{name}</h1>
+      <p class="profile-bio">{shortBio}</p>
+      <p class="profile-meta">{institution}<br />{location}</p>
+      <div class="social-links" aria-label="Academic and social profiles">
+        {
+          SOCIALS.map((social) => (
+            <a
+              href={social.href}
+              aria-label={social.label}
+              title={social.label}
+              target={social.href.startsWith("mailto:") ? undefined : "_blank"}
+              rel={social.href.startsWith("mailto:") ? undefined : "noreferrer"}
+            >
+              {social.shortLabel}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</aside>

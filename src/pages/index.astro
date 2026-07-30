@@ -1,0 +1,134 @@
+---
+import { getCollection, render } from "astro:content";
+import Sidebar from "../components/Sidebar.astro";
+import PublicationCard from "../components/PublicationCard.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const bioCollection = await getCollection("bio");
+const bio = bioCollection[0];
+if (!bio) throw new Error("Bio content is missing");
+const { Content: BioContent } = await render(bio);
+
+const publications = (await getCollection("publications")).sort(
+  (a, b) => b.data.date.localeCompare(a.data.date),
+);
+
+const news = [
+  {
+    date: "Jul 2026",
+    datetime: "2026-07",
+    text: "<strong>SafeGen</strong> was released, studying goal-conditioned safety-critical video generation for VLM-based autonomous driving.",
+  },
+  {
+    date: "2026",
+    datetime: "2026",
+    text: "<strong>CogMorph</strong> was published in <em>IEEE Transactions on Dependable and Secure Computing</em>.",
+  },
+  {
+    date: "2026",
+    datetime: "2026",
+    text: "<strong>ScenGE</strong> was accepted by <strong>AAAI 2026</strong>.",
+  },
+  {
+    date: "2025",
+    datetime: "2025",
+    text: "Our study on robustness and resilience in cooperative multi-agent reinforcement learning appeared at <strong>NeurIPS 2025</strong>.",
+  },
+];
+---
+
+<BaseLayout>
+  <div class="site-shell">
+    <Sidebar {...bio.data} />
+
+    <main class="main-column">
+      <header class="topbar">
+        <nav aria-label="Primary navigation">
+          <a href="#about">About</a>
+          <a href="#news">News</a>
+          <a href="#publications">Publications</a>
+        </nav>
+        <button
+          class="theme-toggle"
+          type="button"
+          data-theme-toggle
+          aria-label="Toggle color theme"
+          title="Toggle color theme"
+        >
+          <span aria-hidden="true">◐</span>
+        </button>
+      </header>
+
+      <section class="content-section about-section" id="about">
+        <div class="section-heading">
+          <p class="section-kicker">About</p>
+          <h2>Researching trustworthy intelligence for safety-critical systems.</h2>
+        </div>
+        <div class="bio-content">
+          <BioContent />
+        </div>
+        <div class="research-interests" aria-label="Research interests">
+          <span>Trustworthy Generative AI</span>
+          <span>Autonomous-Driving Safety</span>
+          <span>Multi-Agent Reinforcement Learning</span>
+          <span>Optimal Control</span>
+        </div>
+      </section>
+
+      <section class="content-section" id="news">
+        <div class="section-heading">
+          <p class="section-kicker">News</p>
+          <h2>Recent updates</h2>
+        </div>
+        <ol class="news-list">
+          {
+            news.map((item) => (
+              <li>
+                <time datetime={item.datetime}>{item.date}</time>
+                <p set:html={item.text} />
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="content-section" id="publications">
+        <div class="section-heading section-heading-split">
+          <div>
+            <p class="section-kicker">Publications</p>
+            <h2>Selected research</h2>
+          </div>
+          <a
+            class="scholar-link"
+            href="https://scholar.google.com/citations?user=9ir6I20AAAAJ"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Google Scholar <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="publication-list">
+          {
+            publications.map((publication) => (
+              <PublicationCard {...publication.data} />
+            ))
+          }
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>© {new Date().getFullYear()} Zonglei Jing</span>
+        <span>
+          Built with{" "}
+          <a
+            href="https://github.com/rubzip/academic-portfolio-astro/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Academic Portfolio Astro
+          </a>
+        </span>
+      </footer>
+    </main>
+  </div>
+</BaseLayout>

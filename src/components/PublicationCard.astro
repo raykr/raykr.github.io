@@ -1,0 +1,46 @@
+---
+interface Props {
+  title: string;
+  authors: string;
+  venue: string;
+  year: number;
+  externalUrl: string;
+  description?: string;
+  tags: string[];
+}
+
+const { title, authors, venue, year, externalUrl, description, tags } =
+  Astro.props;
+const authorParts = authors.split(/(Zonglei Jing)/g);
+---
+
+<article class="publication-card">
+  <div class="publication-main">
+    <h3><a href={externalUrl} target="_blank" rel="noreferrer">{title}</a></h3>
+    <p class="publication-authors">
+      {
+        authorParts.map((part) =>
+          part === "Zonglei Jing" ? <strong>{part}</strong> : part
+        )
+      }
+    </p>
+    <p class="publication-venue"><em>{venue}</em> · {year}</p>
+    {description && <p class="publication-description">{description}</p>}
+    {
+      tags.length > 0 && (
+        <ul class="tag-list" aria-label="Research topics">
+          {tags.map((tag) => <li>{tag}</li>)}
+        </ul>
+      )
+    }
+  </div>
+  <a
+    class="publication-link"
+    href={externalUrl}
+    target="_blank"
+    rel="noreferrer"
+    aria-label={`Open ${title}`}
+  >
+    View <span aria-hidden="true">↗</span>
+  </a>
+</article>
