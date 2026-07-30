@@ -1,0 +1,15 @@
+{% assign publication = include.publication %}
+<article class="publication-card">
+  <div class="publication-meta">
+    <span>{{ publication.year }}</span>
+    <span>{{ publication.venue }}</span>
+  </div>
+  <h3><a href="{{ publication.url }}">{{ publication.title }}</a></h3>
+  <p class="publication-authors">{{ publication.authors | replace: "Zonglei Jing", "<strong>Zonglei Jing</strong>" }}</p>
+  {% if publication.note %}
+    <p class="publication-note">{{ publication.note }}</p>
+  {% endif %}
+  <a class="paper-link" href="{{ publication.url }}" aria-label="Open {{ publication.title }}">
+    {{ publication.link_label | default: "Paper" }} <span aria-hidden="true">↗</span>
+  </a>
+</article>

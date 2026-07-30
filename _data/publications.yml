@@ -1,0 +1,93 @@
+- title: "SafeGen: Goal-Conditioned Video Diffusion of Safety-Critical Scenarios for VLM-Based Autonomous Driving"
+  authors: "Jiangfan Liu, Zexuan Cui, Tianyuan Zhang, Zonglei Jing, Zonghao Ying, Yaoyuan Zhang, Jiakai Wang, Xiaoqi Jiang, Aishan Liu, Xianglong Liu"
+  venue: "arXiv"
+  year: 2026
+  url: "https://arxiv.org/abs/2607.19701"
+  note: "Goal-conditioned generation of realistic safety-critical driving scenarios."
+  link_label: "Preprint"
+  featured: true
+
+- title: "Technical Report on the CVPR 2026@AdvML Workshop Challenge"
+  authors: "Tianyuan Zhang, Zonglei Jing, Jiangfan Liu, et al."
+  venue: "CVPR 2026 AdvML Workshop"
+  year: 2026
+  url: "https://arxiv.org/abs/2607.11560"
+  link_label: "Report"
+  featured: false
+
+- title: "CogMorph: Cognitive Morphing Attacks for Text-to-Image Models"
+  authors: "Zonglei Jing, Zonghao Ying, Le Wang, Siyuan Liang, Xiaoqian Li, Mingchuan Zhang, Aishan Liu, Xianglong Liu, Dacheng Tao"
+  venue: "IEEE TDSC"
+  year: 2026
+  url: "https://doi.org/10.1109/TDSC.2026.3652603"
+  note: "Reveals cognitive morphing as an ethical risk in text-to-image generation."
+  featured: true
+
+- title: "Adversarial Generation and Collaborative Evolution of Safety-Critical Scenarios for Autonomous Vehicles"
+  authors: "Jiangfan Liu, Yongkang Guo, Fangzhi Zhong, Tianyuan Zhang, Zonglei Jing, Siyuan Liang, Jiakai Wang, Mingchuan Zhang, Aishan Liu, Xianglong Liu"
+  venue: "AAAI"
+  year: 2026
+  url: "https://doi.org/10.1609/aaai.v40i45.41238"
+  note: "ScenGE generates and evolves diverse safety-critical autonomous-driving scenarios."
+  featured: true
+
+- title: "Empirical Study on Robustness and Resilience in Cooperative Multi-Agent Reinforcement Learning"
+  authors: "Simin Li, Zihao Mao, Hanxiao Li, Zonglei Jing, Zhuohang Bian, Jun Guo, Li Wang, Zhuoran Han, Ruixiao Xu, Xin Yu, Chengdong Ma, Yuqing Ma, Bo An, Yaodong Yang, Weifeng Lv, Xianglong Liu"
+  venue: "NeurIPS"
+  year: 2025
+  url: "https://papers.nips.cc/paper_files/paper/2025/hash/3e8d9bf1dd1eb9d3d9d500fb3543c87b-Abstract-Conference.html"
+  note: "A systematic study of policy robustness and resilience under real-world uncertainties."
+  featured: true
+
+- title: "Reasoning-Augmented Conversation for Multi-Turn Jailbreak Attacks on Large Language Models"
+  authors: "Zonghao Ying, Deyue Zhang, Zonglei Jing, Yisong Xiao, Quanchen Zou, Aishan Liu, Siyuan Liang, Xiangzheng Zhang, Xianglong Liu, Dacheng Tao"
+  venue: "Findings of EMNLP"
+  year: 2025
+  url: "https://doi.org/10.18653/v1/2025.findings-emnlp.929"
+  featured: false
+
+- title: "PromptSafe: Gated Prompt Tuning for Safe Text-to-Image Generation"
+  authors: "Zonglei Jing, Xiao Yang, Xiaoqian Li, Siyuan Liang, Aishan Liu, Mingchuan Zhang, Xianglong Liu"
+  venue: "arXiv"
+  year: 2025
+  url: "https://arxiv.org/abs/2508.01272"
+  link_label: "Preprint"
+  featured: false
+
+- title: "PRJ: Perception-Retrieval-Judgement for Generated Images"
+  authors: "Qiang Fu, Zonglei Jing, Zonghao Ying, Xiaoqian Li"
+  venue: "arXiv"
+  year: 2025
+  url: "https://arxiv.org/abs/2506.03683"
+  link_label: "Preprint"
+  featured: false
+
+- title: "VEIL: Jailbreaking Text-to-Video Models via Visual Exploitation from Implicit Language"
+  authors: "Zonghao Ying, Moyang Chen, Nizhang Li, Zhiqiang Wang, Wenxin Zhang, Quanchen Zou, Zonglei Jing, Aishan Liu, Xianglong Liu"
+  venue: "arXiv"
+  year: 2025
+  url: "https://arxiv.org/abs/2511.13127"
+  link_label: "Preprint"
+  featured: false
+
+- title: "Mask-GCG: Are All Tokens in Adversarial Suffixes Necessary for Jailbreak Attacks?"
+  authors: "Junjie Mu, Zonghao Ying, Zhekui Fan, Zonglei Jing, Yaoyuan Zhang, Zhengmin Yu, Wenxin Zhang, Quanchen Zou, Xiangzheng Zhang"
+  venue: "arXiv"
+  year: 2025
+  url: "https://arxiv.org/abs/2509.06350"
+  link_label: "Preprint"
+  featured: false
+
+- title: "Optimal Control and Filtering for Hierarchical Decision Problems with H∞ Constraint Based on Stackelberg Strategy"
+  authors: "Zonglei Jing, Xiaoqian Li, Peijun Ju, Huanshui Zhang"
+  venue: "IEEE TAC"
+  year: 2024
+  url: "https://doi.org/10.1109/TAC.2024.3374487"
+  featured: false
+
+- title: "A Comprehensive Evaluation Framework for Multi-Agent Reinforcement Learning"
+  authors: "Zonglei Jing, Xiaojun Chang, Mingxuan Zhu, Simin Li, Aishan Liu, Xiaoqian Li, Xianglong Liu"
+  venue: "DAI"
+  year: 2024
+  url: "https://doi.org/10.1145/3719545.3759089"
+  featured: false
