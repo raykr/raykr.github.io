@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readdir, rename, rm, writeFile } from "node:fs/promises";
 
 const worker = `export default {
   async fetch(request, env) {
@@ -19,6 +19,20 @@ const worker = `export default {
   },
 };
 `;
+
+const distUrl = new URL("../dist/", import.meta.url);
+const clientUrl = new URL("../dist/client/", import.meta.url);
+
+await rm(clientUrl, { recursive: true, force: true });
+await mkdir(clientUrl, { recursive: true });
+
+for (const entry of await readdir(distUrl, { withFileTypes: true })) {
+  if (entry.name === "client" || entry.name === "server") continue;
+  await rename(
+    new URL(entry.name, distUrl),
+    new URL(entry.name, clientUrl),
+  );
+}
 
 await mkdir(new URL("../dist/server/", import.meta.url), { recursive: true });
 await writeFile(
