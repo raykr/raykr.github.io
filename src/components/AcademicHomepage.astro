@@ -1,0 +1,128 @@
+---
+import { getCollection, render } from "astro:content";
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "./Icon.astro";
+import ExperienceTimeline from "./ExperienceTimeline.astro";
+import PreviewPublications from "./PreviewPublications.astro";
+import { SOCIALS } from "../config/site";
+import { newestFirst } from "../lib/publications";
+import portrait from "../../images/zonglei-jing-portrait.png";
+import "../styles/folio.css";
+
+interface Props {
+  zh: boolean;
+}
+const { zh } = Astro.props;
+const t = (cn: string, en: string) => zh ? cn : en;
+const [bio] = await getCollection("bio");
+const { Content } = await render(bio);
+const { name, chineseName, institution } = bio.data;
+const works = (await getCollection("publications")).sort(newestFirst);
+const news = works.filter(w => w.data.news);
+const cnHeadlines: Record<string, string> = {
+  prodream: "ProDream 在线发表于 Pattern Recognition，研究如何用世界模型为自动驾驶生成高风险场景。",
+  latentguard: "LatentGuard 获 IJCAI–ECAI 人工智能安全研讨会最佳学生论文奖。",
+  scenge: "自动驾驶安全关键场景生成研究 ScenGE 发表于 AAAI。",
+  safegen: "SafeGen 发表于 ACM Multimedia，同期工作还包括 ThreatVerse 与文生图安全研究。",
+  cogmorph: "CogMorph 发表于 IEEE Transactions on Dependable and Secure Computing。",
+  "marl-robustness": "合作多智能体强化学习的鲁棒性与韧性研究发表于 NeurIPS。",
+};
+const headline = (w: typeof works[number]) => (zh && cnHeadlines[w.id]) || w.data.news;
+const month = (date: string) => new Intl.DateTimeFormat(t("zh-CN","en"), { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(date));
+const contact = SOCIALS.find(s => s.label === "Email")!;
+const directions = [
+  {
+    key: "ai-safety", title: t("生成式人工智能安全", "Generative AI safety"), label: t("生成式 AI 安全", "GenAI Safety"),
+    text: t("研究图像与视频生成模型中的不安全内容，从提示词防护、模型评测到对抗鲁棒性。", "Evaluating harmful content and adversarial robustness in image and video generation, from prompt tuning to model assessment."),
+    tags: ["AI Safety", "Adversarial Machine Learning", "Generated Images", "Jailbreak"], color: "#9b3435",
+  },
+  {
+    key: "driving", title: t("自动驾驶与场景生成", "Autonomous driving safety"), label: t("自动驾驶与场景生成", "Autonomous Driving"),
+    text: t("利用世界模型和视频生成构造安全关键驾驶场景，评估自动驾驶系统面对风险时的表现。", "Generating safety-critical driving scenarios with world models and video diffusion to evaluate autonomous systems under risk."),
+    tags: ["Autonomous Driving"], color: "#416784",
+  },
+  {
+    key: "learning-control", title: t("多智能体学习与控制", "Multi-agent learning and control"), label: t("多智能体学习与控制", "Multi-Agent RL & Control"),
+    text: t("研究多智能体强化学习的鲁棒性，以及动态博弈中的分层决策、最优控制与滤波。", "Studying robustness in multi-agent reinforcement learning and optimal control and filtering for hierarchical decision problems."),
+    tags: ["Multi-Agent RL", "Optimal Control"], color: "#587345",
+  },
+];
+const stats = [
+  [works.length, t("收录成果","Research works")], [works.filter(w => w.data.type === "Journal").length,t("期刊论文","Journal articles")],
+  [works.filter(w => w.data.type === "Conference").length,t("会议论文","Conference papers")], [works.filter(w => w.data.codeUrl).length,t("附公开代码","Works with code")],
+];
+const honors = [
+  { year: 2026, title: t("中关村实验室奖学金（2025–2026 学年）", "Zhongguancun Laboratory Scholarship (2025–2026 academic year)") },
+  { year: 2025, title: t("泰安市第十七届自然科学优秀学术论文评选二等奖", "Second Prize, 17th Tai’an Awards for Outstanding Papers in the Natural Sciences") },
+  { year: 2024, title: t("北京航空航天大学校级优秀硕士学位论文", "Outstanding Master’s Thesis Award, Beihang University") },
+  { year: 2024, title: t("北京市普通高等学校优秀毕业生", "Outstanding Graduate of Beijing Higher Education Institutions") },
+];
+const nav = [["news", t("新闻","News")], ["research", t("研究","Research")], ["honors", t("获奖","Honors")], ["pubs", t("论文","Publications")], ["experience", t("履历","Experience")]];
+---
+<BaseLayout lang={t("zh-CN","en")} title={t("景宗雷 · 学术主页","Zonglei Jing · Academic homepage")}>
+  <div class="folio">
+    <a class="skip-link" href="#pubs">{t("跳至论文", "Skip to publications")}</a>
+    <header class="folio-bar">
+      <div class="folio-width bar-inner">
+        <a class="folio-sign" href="#about"><span class="folio-seal" aria-hidden="true">景</span>{t(chineseName, name)}</a>
+        <nav aria-label={t("站内导航","Main navigation")}>{nav.map(([id,label]) => <a href={`#${id}`}>{label}</a>)}</nav>
+        <div class="bar-actions">
+          <a class="contact-link" href={contact.href}>{t("联系我","Contact")} →</a>
+          <a class="locale-link" href={zh ? "/en/" : "/"} hreflang={zh ? "en" : "zh-CN"} aria-label={t("Switch to English","切换到中文")}><b>{t("中文","EN")}</b> / {t("EN","中文")}</a>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label={t("切换配色","Toggle color theme")}><span class="light-icon"><Icon name="moon" /></span><span class="dark-icon"><Icon name="sun" /></span></button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="about" class="folio-hero">
+        <div class="folio-width">
+          <div class="hero-top">
+            <div>
+              <h1>{zh ? <>{chineseName.slice(0,1)}<em>{chineseName.slice(1)}</em></> : <>{name.split(" ")[0]} <em>{name.split(" ").slice(1).join(" ")}</em></>}</h1>
+              <p class="hero-subtitle" lang={zh ? "en" : "zh-CN"}>{zh ? name : chineseName} <span aria-hidden="true">·</span> {t("Beihang University","北京航空航天大学")}</p>
+              <div class="role-links"><span>{t("博士研究生 · 北京航空航天大学", "Ph.D. student · " + institution)}</span><a href={SOCIALS.find(s => s.label === "Google Scholar")!.href} target="_blank" rel="noopener noreferrer">Google Scholar ↗</a></div>
+            </div>
+            <Image class="folio-portrait" src={portrait} width={480} format="webp" alt={t("景宗雷的照片","Portrait of Zonglei Jing")} loading="eager" fetchpriority="high" />
+          </div>
+          <div class="folio-bio">{zh ? <>
+            <p>我在<strong>北京航空航天大学</strong>复杂关键软件环境全国重点实验室攻读博士学位，导师为许可教授和刘祥龙教授。</p>
+            <p>我的研究关注<strong>生成式人工智能与自主系统的安全性</strong>，涉及对抗鲁棒性、多智能体强化学习和最优控制。</p>
+          </> : <Content />}</div>
+          <div id="research" class="directions">{directions.map(d =>
+            <a href="#pubs" data-area-link={d.key}><h2>{d.title} <span aria-hidden="true">↘</span></h2><p>{d.text}</p></a>
+          )}</div>
+          <dl class="folio-stats">{stats.map(([value,label]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+        </div>
+      </section>
+      <section class="folio-section" id="news"><div class="folio-width">
+        <div class="folio-heading"><h2>{t("新闻动态","News")}</h2></div>
+        <div class="headlines">{news.slice(0,3).map(w => <article>
+          <time datetime={w.data.date}>{month(w.data.date)}</time><h3>{headline(w)}</h3>
+          <a href={w.data.externalUrl} target="_blank" rel="noopener noreferrer">{t("论文","Paper")} →</a>
+        </article>)}</div>
+        {news.length > 3 && <details class="news-archive"><summary>{t("更早的动态","Earlier updates")}</summary><ul>{news.slice(3).map(w => <li><time datetime={w.data.date}>{month(w.data.date)}</time><a href={w.data.externalUrl} target="_blank" rel="noopener noreferrer">{headline(w)} ↗</a></li>)}</ul></details>}
+      </div></section>
+      <section class="folio-section" id="honors" aria-labelledby="honors-title"><div class="folio-width">
+        <div class="folio-heading"><h2 id="honors-title">{t("获奖","Honors")}</h2></div>
+        <ul class="honors-list">{honors.map(({ year, title }) =>
+          <li><time datetime={String(year)}>{year}</time><span>{title}</span></li>
+        )}</ul>
+      </div></section>
+      <PreviewPublications works={works} zh={zh} areas={directions} />
+      <ExperienceTimeline zh={zh} />
+    </main>
+    <footer class="folio-footer"><div class="folio-width">
+      <div><strong>{t(chineseName,name)}</strong><p>{t("北京航空航天大学 · 中国北京", institution + " · Beijing, China")}</p></div>
+      <div class="footer-profiles">{SOCIALS.map(s => <a href={s.href} target={s.label === "Email" ? undefined : "_blank"} rel={s.label === "Email" ? undefined : "noopener noreferrer"}>{s.label}</a>)}</div>
+      <div class="footer-bottom"><span>© {new Date().getFullYear()} {name}</span><a href="#about">{t("回到顶部","Back to top")} ↑</a></div>
+    </div></footer>
+  </div>
+</BaseLayout>
+<script>
+  const languageLink = document.querySelector<HTMLAnchorElement>(".locale-link")!;
+  const localePath = languageLink.pathname;
+  function syncLanguageLink() { languageLink.href = localePath + location.hash; }
+  syncLanguageLink();
+  window.addEventListener("hashchange", syncLanguageLink);
+</script>

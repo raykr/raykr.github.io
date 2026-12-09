@@ -9,7 +9,7 @@ export default defineConfig({
   build: {
     inlineStylesheets: "always",
   },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (url) => !new URL(url).pathname.startsWith("/preview/") })],
   vite: {
     plugins: [tailwindcss()],
   },
