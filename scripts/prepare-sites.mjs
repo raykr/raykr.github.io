@@ -28,41 +28,32 @@ const contentTypes = {
   ".jpg": "image/jpeg",
   ".png": "image/png",
   ".woff2": "font/woff2",
+  ".woff": "font/woff",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".bib": "application/x-bibtex; charset=utf-8",
 };
 
 const embeddedAssets = {};
-const assetDirectory = new URL("_astro/", clientUrl);
 
 async function embed(pathname, fileUrl, contentType) {
   const contents = await readFile(fileUrl);
   embeddedAssets[pathname] = [contentType, contents.toString("base64")];
 }
 
-await embed("/index.html", new URL("index.html", clientUrl), contentTypes[".html"]);
-await embed(
-  "/sitemap-index.xml",
-  new URL("sitemap-index.xml", clientUrl),
-  contentTypes[".xml"],
-);
-await embed(
-  "/sitemap-0.xml",
-  new URL("sitemap-0.xml", clientUrl),
-  contentTypes[".xml"],
-);
-
-for (const entry of await readdir(assetDirectory)) {
-  const extension = Object.keys(contentTypes).find((value) =>
-    entry.endsWith(value),
-  );
-  const isCoreImage = /^(favicon|og|profile)\./.test(entry);
-  const isLatinFont = /latin(?:-ext)?-\d+-normal.*\.woff2$/.test(entry);
-  if (!extension || (!isCoreImage && !isLatinFont)) continue;
-  await embed(
-    `/_astro/${entry}`,
-    new URL(entry, assetDirectory),
-    contentTypes[extension],
-  );
+async function embedDirectory(directory, prefix = "") {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const path = `${prefix}/${entry.name}`;
+    if (entry.isDirectory()) {
+      await embedDirectory(new URL(`${entry.name}/`, directory), path);
+    } else {
+      const extension = Object.keys(contentTypes).find((suffix) => entry.name.endsWith(suffix));
+      if (extension) await embed(path, new URL(entry.name, directory), contentTypes[extension]);
+    }
+  }
 }
+
+await embedDirectory(clientUrl);
 
 const worker = `const ASSETS = ${JSON.stringify(embeddedAssets)};
 

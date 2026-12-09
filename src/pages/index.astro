@@ -1,134 +1,79 @@
 ---
 import { getCollection, render } from "astro:content";
-import Sidebar from "../components/Sidebar.astro";
-import PublicationCard from "../components/PublicationCard.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Profile from "../components/Profile.astro";
+import Icon from "../components/Icon.astro";
+import PublicationCard from "../components/PublicationCard.astro";
+import { newestFirst } from "../lib/publications";
+import { SOCIALS } from "../config/site";
 
-const bioCollection = await getCollection("bio");
-const bio = bioCollection[0];
-if (!bio) throw new Error("Bio content is missing");
-const { Content: BioContent } = await render(bio);
-
-const publications = (await getCollection("publications")).sort(
-  (a, b) => b.data.date.localeCompare(a.data.date),
-);
-
-const news = [
-  {
-    date: "Jul 2026",
-    datetime: "2026-07",
-    text: "<strong>SafeGen</strong> was released, studying goal-conditioned safety-critical video generation for VLM-based autonomous driving.",
-  },
-  {
-    date: "2026",
-    datetime: "2026",
-    text: "<strong>CogMorph</strong> was published in <em>IEEE Transactions on Dependable and Secure Computing</em>.",
-  },
-  {
-    date: "2026",
-    datetime: "2026",
-    text: "<strong>ScenGE</strong> was accepted by <strong>AAAI 2026</strong>.",
-  },
-  {
-    date: "2025",
-    datetime: "2025",
-    text: "Our study on robustness and resilience in cooperative multi-agent reinforcement learning appeared at <strong>NeurIPS 2025</strong>.",
-  },
-];
+const [bio] = await getCollection("bio");
+const { Content } = await render(bio);
+const works = (await getCollection("publications")).sort(newestFirst);
+const years = [...new Set(works.map((work) => work.data.year))];
+const types = { All: "All works", Journal: "Journals", Conference: "Conferences", Preprint: "Preprints", Report: "Reports" };
+const news = works.filter((work) => work.data.news);
+const month = (date: string) => new Intl.DateTimeFormat("en", { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(date));
 ---
-
 <BaseLayout>
-  <div class="site-shell">
-    <Sidebar {...bio.data} />
-
-    <main class="main-column">
-      <header class="topbar">
-        <nav aria-label="Primary navigation">
-          <a href="#about">About</a>
-          <a href="#news">News</a>
-          <a href="#publications">Publications</a>
-        </nav>
-        <button
-          class="theme-toggle"
-          type="button"
-          data-theme-toggle
-          aria-label="Toggle color theme"
-          title="Toggle color theme"
-        >
-          <span aria-hidden="true">◐</span>
-        </button>
-      </header>
-
-      <section class="content-section about-section" id="about">
-        <div class="section-heading">
-          <p class="section-kicker">About</p>
-          <h2>Researching trustworthy intelligence for safety-critical systems.</h2>
+  <a class="skip-link" href="#publications">Skip to publications</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="#about" aria-label="Zonglei Jing, home"><span class="seal" lang="zh-CN">景</span> Zonglei Jing</a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a><a href="#publications">Publications</a><a href="#news">News</a>
+        <button class="theme-toggle" data-theme-toggle type="button" aria-label="Toggle color theme" title="Toggle color theme"><span class="light-icon"><Icon name="moon" /></span><span class="dark-icon"><Icon name="sun" /></span></button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <Profile {...bio.data}><Content /></Profile>
+    <div class="archive-layout">
+      <section class="library" id="publications" aria-labelledby="library-title">
+        <div class="section-head">
+          <h2 id="library-title">Publications <span class="total" aria-label={`${works.length} works`}>{works.length}</span></h2>
+          <a class="export" href="/publications.bib" download><Icon name="download" /> Export BibTeX</a>
         </div>
-        <div class="bio-content">
-          <BioContent />
-        </div>
-        <div class="research-interests" aria-label="Research interests">
-          <span>Trustworthy Generative AI</span>
-          <span>Autonomous-Driving Safety</span>
-          <span>Multi-Agent Reinforcement Learning</span>
-          <span>Optimal Control</span>
-        </div>
-      </section>
-
-      <section class="content-section" id="news">
-        <div class="section-heading">
-          <p class="section-kicker">News</p>
-          <h2>Recent updates</h2>
-        </div>
-        <ol class="news-list">
-          {
-            news.map((item) => (
-              <li>
-                <time datetime={item.datetime}>{item.date}</time>
-                <p set:html={item.text} />
-              </li>
-            ))
-          }
-        </ol>
-      </section>
-
-      <section class="content-section" id="publications">
-        <div class="section-heading section-heading-split">
-          <div>
-            <p class="section-kicker">Publications</p>
-            <h2>Selected research</h2>
+        <div class="filters" hidden data-filters>
+          <div class="search-row">
+            <label class="search-box"><Icon name="search" /><input type="search" id="query" aria-label="Search publications by title, author, topic, venue, or DOI" placeholder="Search by title, author, or topic…" /></label>
+            <label class="year-select"><select id="year" aria-label="Publication year"><option value="">All years</option>{years.map((year) => <option value={year}>{year}</option>)}</select><Icon name="chevron" /></label>
           </div>
-          <a
-            class="scholar-link"
-            href="https://scholar.google.com/citations?user=9ir6I20AAAAJ"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Google Scholar <span aria-hidden="true">↗</span>
-          </a>
+          <div class="type-tabs" role="group" aria-label="Filter publications by type or authorship">
+            {Object.entries(types).filter(([type]) => type === "All" || works.some((w) => w.data.type === type)).map(([type, label]) => (
+              <button type="button" data-filter={type} aria-pressed={type === "All" ? "true" : "false"}>{label}</button>
+            ))}
+            <button type="button" data-filter="first-or-corresponding" aria-pressed="false" title="First or corresponding author" aria-label="First or corresponding author">First / Corr.</button>
+          </div>
         </div>
-        <div class="publication-list">
-          {
-            publications.map((publication) => (
-              <PublicationCard {...publication.data} />
-            ))
-          }
+        <p id="results" class="result-count" role="status" aria-live="polite"></p>
+        <div id="empty" hidden><h3>No matching publications</h3><button type="button" id="reset">Clear search and filters</button></div>
+        <div id="completesearch-publs">
+          <div class="body">
+            {years.map((year) => (
+              <section class="year-group" data-year={year} aria-label={`Publications in ${year}`}>
+                <h3 class="year-title">{year}</h3>
+                <ul class="publ-list">
+                  {works.filter((work) => work.data.year === year).map((entry) => <PublicationCard entry={entry} />)}
+                </ul>
+              </section>
+            ))}
+          </div>
         </div>
       </section>
-
-      <footer class="footer">
-        <span>© {new Date().getFullYear()} Zonglei Jing</span>
-        <span>
-          Built with{" "}
-          <a
-            href="https://github.com/rubzip/academic-portfolio-astro/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Academic Portfolio Astro
-          </a>
-        </span>
-      </footer>
-    </main>
-  </div>
+      <aside class="news" id="news" aria-labelledby="news-title">
+        <div class="news-heading"><span class="side-rule" aria-hidden="true"></span><h2 id="news-title">News</h2></div>
+        <ol>{news.slice(0, 3).map(({ data }) => <li><time datetime={data.date}>{month(data.date)}</time><p><a href={data.externalUrl} target="_blank" rel="noopener noreferrer">{data.news}</a></p></li>)}</ol>
+        {news.length > 3 && <details class="past-news"><summary>Earlier updates</summary><ol>{news.slice(3).map(({ data }) => <li><time datetime={data.date}>{month(data.date)}</time><p><a href={data.externalUrl} target="_blank" rel="noopener noreferrer">{data.news}</a></p></li>)}</ol></details>}
+        <div class="profiles">
+          <h3>Academic profiles</h3>
+          {SOCIALS.filter((social) => ["Google Scholar", "ORCID", "ResearchGate"].includes(social.label)).map((social) => <a href={social.href} target="_blank" rel="noopener noreferrer">{social.label}</a>)}
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="wrap footer"><span>© {new Date().getFullYear()} Zonglei Jing · <span lang="zh-CN">景宗雷</span></span><a href="#about">Back to top</a></footer>
 </BaseLayout>
+<script>
+  import "../scripts/publication-filters";
+</script>

@@ -1,0 +1,77 @@
+---
+interface Props { zh: boolean }
+const { zh } = Astro.props;
+const t = (cn: string, en: string) => zh ? cn : en;
+interface TimelineEntry {
+  start: string;
+  end: string | null;
+  role: string;
+  place: string;
+  advisor?: { name: string; url: string };
+}
+const groups: { title: string; entries: TimelineEntry[] }[] = [
+  {
+    title: t("工作经历", "Professional Experience"),
+    entries: [
+      { start: "2019-09", end: "2021-09", role: t("实验员", "Laboratory Technician"), place: t("泰山学院 · 数学与统计学院", "School of Mathematics and Statistics, Taishan University") },
+      { start: "2018-06", end: "2019-09", role: t("全栈工程师", "Full-Stack Engineer"), place: t("泰安果实医疗科技有限公司", "Tai’an Guoshi Medical Technology Co., Ltd.") },
+      { start: "2017-10", end: "2018-06", role: t("架构师", "Software Architect"), place: t("青岛博亚海洋工程有限公司", "Qingdao Boya Marine Engineering Co., Ltd.") },
+      { start: "2013-10", end: "2017-10", role: t("后端开发工程师", "Backend Software Engineer"), place: t("青岛盛天科技有限公司", "Qingdao Shengtian Technology Co., Ltd.") },
+    ],
+  },
+  {
+    title: t("教育背景", "Education"),
+    entries: [
+      { start: "2024-09", end: null, role: t("博士研究生 · 软件工程", "Ph.D. Student in Software Engineering"), place: t("北京航空航天大学", "Beihang University"),
+        advisor: { name: t("刘祥龙", "Xianglong Liu"), url: "https://xlliu-beihang.github.io/" } },
+      { start: "2021-09", end: "2024-07", role: t("硕士 · 软件工程", "Master’s in Software Engineering"), place: t("北京航空航天大学", "Beihang University") },
+      { start: "2009-09", end: "2013-07", role: t("本科 · 计算机科学与技术", "Bachelor’s in Computer Science and Technology"), place: t("山东理工大学", "Shandong University of Technology") },
+    ],
+  },
+];
+---
+<section class="folio-section" id="experience" aria-labelledby="experience-title">
+  <div class="folio-width">
+    <div class="folio-heading"><h2 id="experience-title">{t("履历", "Experience")}</h2></div>
+    <div class="timelines">
+      {groups.map(({ title, entries }) => (
+        <div class="timeline">
+          <h3>{title}</h3>
+          <ol>{entries.map(({ start, end, role, place, advisor }) => (
+            <li class:list={[{ current: !end }]}>
+              <span class="dates"><time datetime={start}>{start.replace("-", ".")}</time> – {end ? <time datetime={end}>{end.replace("-", ".")}</time> : t("至今", "Present")}</span>
+              <div class="position">
+                <strong>{role}</strong><p>{place}</p>
+                {advisor && <p>{t("导师：", "Advisor: ")}<a class="advisor-link" href={advisor.url} target="_blank" rel="noopener noreferrer">{advisor.name} <span aria-hidden="true">↗</span></a></p>}
+              </div>
+            </li>
+          ))}</ol>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .timelines { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1rem; }
+  .timeline { padding: clamp(1.15rem, 2.2vw, 1.8rem); border-radius: .75rem; background: color-mix(in srgb, var(--line) 29%, var(--paper)); }
+  .timeline h3 { margin: 0 0 1.15rem; font-size: 1.1rem; }
+  .timeline ol { list-style: none; margin: 0; padding: 0; }
+  .timeline li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); }
+  .dates { padding-top: .2rem; color: var(--muted); font: .77rem/1.5 var(--mono); white-space: nowrap; }
+  .position { position: relative; padding: 0 0 1.4rem 1.2rem; border-inline-start: 1px solid var(--line); }
+  .timeline li:last-child .position { padding-bottom: .1rem; }
+  .position::before { content: ""; position: absolute; left: -.28rem; top: .48rem; width: .5rem; height: .5rem; border: 1.5px solid var(--quiet); border-radius: 50%; background: var(--field); }
+  .position strong { display: block; font-size: 1rem; line-height: 1.5; }
+  .position p { margin: .2rem 0 0; font-size: .9rem; line-height: 1.55; color: var(--muted); }
+  .current .dates { color: var(--accent); }
+  .current .position::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
+  @media (max-width: 850px) {
+    .timelines { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 450px) {
+    .timeline li { display: block; position: relative; padding: 0 0 1.15rem 1rem; border-inline-start: 1px solid var(--line); }
+    .timeline li:last-child { padding-bottom: 0; }
+    .position { position: static; border: 0; padding: 0; }
+    .dates { display: block; margin-bottom: .18rem; }
+  }
+</style>

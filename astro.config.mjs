@@ -5,6 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   site: "https://raykr.github.io",
+  devToolbar: { enabled: false },
   build: {
     inlineStylesheets: "always",
   },

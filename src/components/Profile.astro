@@ -1,0 +1,38 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { SOCIALS } from "../config/site";
+import Icon from "./Icon.astro";
+import portrait from "../../images/profile.jpg";
+import mesh from "../../images/research-mesh.png";
+
+type Props = CollectionEntry<"bio">["data"];
+const { name, chineseName, institution, location } = Astro.props;
+const icons = { Email: "mail", "Google Scholar": "scholar", GitHub: "github" } as const;
+---
+<section class="profile" id="about" aria-labelledby="profile-name">
+  <div class="introduction">
+    <p class="eyebrow"><span></span> Ph.D. student <b> / </b> {institution}</p>
+    <h1 id="profile-name">{name}</h1>
+    <p class="chinese-name" lang="zh-CN">{chineseName}</p>
+    <div class="bio"><slot /></div>
+    <div class="profile-links">
+      {SOCIALS.filter((social) => social.label in icons).map((social) => (
+        <a href={social.href} target={social.label === "Email" ? undefined : "_blank"} rel={social.label === "Email" ? undefined : "noopener noreferrer"} class:list={["profile-link", { primary: social.label === "Email" }]}>
+          <Icon name={icons[social.label as keyof typeof icons]} />{social.label}
+        </a>
+      ))}
+    </div>
+  </div>
+  <figure class="portrait-plate">
+    <div class="plate-grid" aria-hidden="true"></div>
+    <img class="mesh" src={mesh.src} alt="" width={mesh.width} height={mesh.height} />
+    <span class="registration top-left" aria-hidden="true"></span>
+    <span class="registration top-right" aria-hidden="true"></span>
+    <span class="registration bottom-left" aria-hidden="true"></span>
+    <span class="registration bottom-right" aria-hidden="true"></span>
+    <div class="print">
+      <img class="portrait" src={portrait.src} alt={`Portrait of ${name}`} width={portrait.width} height={portrait.height} fetchpriority="high" />
+    </div>
+    <figcaption><Icon name="location" /> {location}</figcaption>
+  </figure>
+</section>

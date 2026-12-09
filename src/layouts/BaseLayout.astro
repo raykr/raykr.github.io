@@ -1,10 +1,9 @@
 ---
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/500.css";
-import "@fontsource/inter/600.css";
-import "@fontsource/inter/700.css";
-import "@fontsource/inter/800.css";
-import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-500.css";
+import "@fontsource/inter/latin-600.css";
+import "@fontsource/inter/latin-700.css";
+import "@fontsource/jetbrains-mono/latin-400.css";
 import "../styles/global.css";
 import { SITE } from "../config/site";
 import favicon from "../../images/favicon.ico";
@@ -13,9 +12,11 @@ import ogImage from "../../images/og.png";
 interface Props {
   title?: string;
   description?: string;
+  lang?: string;
+  noindex?: boolean;
 }
 
-const { title = SITE.title, description = SITE.description } = Astro.props;
+const { title = SITE.title, description = SITE.description, lang = SITE.lang, noindex = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, SITE.website);
 const pageTitle = title === SITE.title ? title : `${title} | ${SITE.title}`;
 
@@ -23,6 +24,7 @@ const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: SITE.author,
+  alternateName: "景宗雷",
   url: SITE.website,
   jobTitle: "Ph.D. Researcher",
   affiliation: {
@@ -39,14 +41,14 @@ const personSchema = {
 ---
 
 <!doctype html>
-<html lang={SITE.lang}>
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <meta name="author" content={SITE.author} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
     <link rel="icon" href={favicon.src} sizes="any" />
     <link rel="canonical" href={canonicalURL} />
     <title>{pageTitle}</title>

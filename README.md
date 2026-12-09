@@ -1,42 +1,31 @@
+# 景宗雷 · Zonglei Jing
 
-# Academic Pages
+北京航空航天大学个人学术主页。使用 Astro 构建，页面、检索和 BibTeX 下载均可在静态托管上运行。
 
-![pages-build-deployment](https://github.com/academicpages/academicpages.github.io/actions/workflows/pages/pages-build-deployment/badge.svg)
+## 本地预览
 
-Academic Pages is a Github Pages template for academic websites.
+使用 Node.js 22.12 或更高版本。首次运行先执行 `npm ci`，再执行 `npm run dev` 并打开终端显示的本机地址。修改论文或介绍后，浏览器会自动刷新。`npm run build` 生成可发布的 `dist/`。
 
+## 更新学术成果
 
-# Getting Started
+在 [src/content/publications](src/content/publications) 中复制一篇相近类型的 Markdown 文件，修改文件名和书目信息。文件名用于论文锚点、BibTeX 键和单篇下载地址，发布后宜保持稳定。
 
-1. Register a GitHub account if you don't have one and confirm your e-mail (required!)
-1. Click the "Use this template" button in the top right.
-1. On the "New repository" page, enter your repository name as "[your GitHub username].github.io", which will also be your website's URL.
-1. Set site-wide configuration and add your content.
-1. Upload any files (like PDFs, .zip files, etc.) to the `files/` directory. They will appear at https://[your GitHub username].github.io/files/example.pdf.  
-1. Check status by going to the repository settings, in the "GitHub pages" section
-1. (Optional) Use the Jupyter notebooks or python scripts in the `markdown_generator` folder to generate markdown files for publications and talks from a TSV file.
+| 字段 | 填写方式 |
+| --- | --- |
+| `title`、`authors` | 采用原文标题和署名顺序。作者全名用英文逗号分隔。 |
+| `isCorrespondingAuthor` | 原文将景宗雷列为通讯作者时填 `true`。作者列表和 IEEE 引文会在姓名后显示上标星号。 |
+| `type`、`venue` | 类型可选 `Journal`、`Conference`、`Preprint`、`Report`。研讨会填 `Conference` 并在 `venue` 中注明。 |
+| `year`、`date` | 年份用于分组，带引号的 ISO 日期用于排序。仅知道月份时可填 `"2025-11"`。 |
+| `externalUrl`、`doi`、`preprintUrl` | 第一项必填，指向期刊、会议或预印本原始页面。后两项按需填写。同一项正式发表后，更新原文件，并用 `preprintUrl` 保留早期版本。 |
+| `tags`、`description` | 主题标签和可选简介也参与搜索。论文改名时，可把旧题名放入简介。 |
+| `citationYear`、`booktitle`、`volume`、`number`、`pages` | 供 BibTeX 使用。正式引用年份与页面展示年份不同时填写 `citationYear`。 |
+| `pdfUrl`、`pdfVersion` | 全文放在 `public/papers/文件名.pdf` 后，卡片会自动提供本地下载。只有远程全文时填写出版商的 PDF 地址。版本可标为 `Preprint`、`Author manuscript` 或 `Library copy`。 |
+| `codeUrl`、`codeLabel` | 有公开代码时填写地址，页面会显示 Code 链接。可选说明会在悬停时显示，例如 `Figure code`。 |
+| `articleNumber` | 对使用文章编号的期刊填写此项；页码范围继续填写 `pages`。两种引文使用原文作者署名；简写引文用第一作者的姓和 `et al.`。 |
+| `news` | 可选的一句动态。首页按日期展示最近三条，其余可展开查看。 |
 
-See more info at https://academicpages.github.io/
+保存后，年份分组、筛选、总数、单篇引用及全站 BibTeX 文件会在下次构建时更新。点击卡片上的 BibTeX 可展开和复制条目。单篇下载路径为 `/citations/文件名.bib`，整站下载路径为 `/publications.bib`。
 
-## Running Locally
+简介和中文名位于 [bio.md](src/content/bio.md)。学术账号与联系链接位于 [site.ts](src/config/site.ts)。当前 GitHub Pages 工作流在推送到 `master` 后发布。
 
-When you are initially working your website, it is very useful to be able to preview the changes locally before pushing them to GitHub. To work locally you will need to:
-
-1. Clone the repository and made updates as detailed above.
-1. Make sure you have ruby-dev, bundler, and nodejs installed: `sudo apt install ruby-dev ruby-bundler nodejs`
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
-1. Run `bundle exec jekyll serve -l -H localhost` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change.
-
-If you are running on Linux it may be necessary to install some additional dependencies prior to being able to run locally: `sudo apt install build-essentials gcc make`
-
-# Maintenance 
-
-Bug reports and feature requests to the template  should be [submitted via GitHub](https://github.com/academicpages/academicpages.github.io/issues/new/choose). For questions concerning how to style the template, please feel free to start a [new discussion on GitHub](https://github.com/academicpages/academicpages.github.io/discussions).
-
-This repository was forked (then detached) by [Stuart Geiger](https://github.com/staeiou) from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/), which is © 2016 Michael Rose and released under the MIT License (see LICENSE.md). It is currently being maintained by [Robert Zupko](https://github.com/rjzupkoii) and additional maintainers would be welcomed.
-
-## Bugfixes and enhancements
-
-If you have bugfixes and enhancements that you would like to submit as a pull request, you will need to [fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo) this repository as opposed to using it as a template. This will also allow you to [synchronize your copy](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork) of template to your fork as well.
-
-Unfortunately, one logistical issue with a template theme like Academic Pages that makes it a little tricky to get bug fixes and updates to the core theme. If you use this template and customize it, you will probably get merge conflicts if you attempt to synchronize. If you want to save your various .yml configuration files and markdown files, you can delete the repository and fork it again. Or you can manually patch.
+期刊指标、会议与期刊的 CCF 等级及来源集中维护在 [journalMetrics.ts](src/config/journalMetrics.ts)。本站始终显示有值的指标。easyScholar 返回的指标显示在本站标签上方，重复的刊名徽标和空标签会自动隐藏。
