@@ -12,7 +12,7 @@ interface Props {
 const { works, zh, areas } = Astro.props;
 const t = (cn: string, en: string) => zh ? cn : en;
 const years = [...new Set(works.map(({ data }) => data.year))];
-const featured = new Set(["cogmorph", "marl-evaluation", "optimal-control"]);
+const featured = new Set(["cogmorph", "optimal-control", "marl-evaluation"]);
 const topicCounts = new Map<string, number>();
 for (const { data } of works) {
   for (const topic of new Set(data.tags)) topicCounts.set(topic, (topicCounts.get(topic) ?? 0) + 1);
@@ -48,7 +48,7 @@ function venueMark(venue: string) {
 <section id="pubs" class="folio-section">
   <div class="folio-width" id="publications">
     <div class="folio-heading"><h2>{t("论文发表", "Publications")}</h2><a class="export" href="/publications.bib" download><Icon name="download" />{t("导出 BibTeX", "Export BibTeX")}</a></div>
-    <div class="filters" data-filters data-default-filter="featured" hidden>
+    <div class="filters" data-filters data-default-filter="featured" data-featured-order={[...featured].join(" ")} hidden>
       <div class="topic-panel" role="group" aria-label={t("按关键词筛选", "Filter by keyword")}>
         <div class="topic-caption">{t("按研究主题浏览", "Browse by research topic")}</div>
         <div class="topic-cloud">

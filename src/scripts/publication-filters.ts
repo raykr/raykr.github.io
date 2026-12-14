@@ -9,6 +9,15 @@ const keywordBanner = controls.querySelector<HTMLElement>("[data-keyword-banner]
 const keywordLabel = keywordBanner?.querySelector<HTMLElement>("[data-keyword-label]");
 const keywordCount = keywordBanner?.querySelector<HTMLElement>("[data-keyword-count]");
 const groups = [...document.querySelectorAll<HTMLElement>("[data-year]")];
+const featuredOrder = controls.dataset.featuredOrder?.split(" ") ?? [];
+const orderedLists = groups.flatMap(group => {
+  const list = group.querySelector<HTMLElement>(".publ-list")!;
+  const chronological = [...list.querySelectorAll<HTMLElement>("[data-work]")];
+  const featured = chronological.filter(work => work.hasAttribute("data-featured"));
+  if (featured.length < 2) return [];
+  featured.sort((a, b) => featuredOrder.indexOf(a.id) - featuredOrder.indexOf(b.id));
+  return [{ list, chronological, featured }];
+});
 const result = document.querySelector<HTMLElement>("#results")!;
 const empty = document.querySelector<HTMLElement>("#empty")!;
 const zh = document.documentElement.lang.startsWith("zh");
@@ -21,6 +30,10 @@ function scrollToFilters() {
 }
 
 function filter() {
+  for (const { list, chronological, featured } of orderedLists) {
+    const order = activeFilter === "featured" ? featured : chronological;
+    if (order.some((work, index) => list.children[index] !== work)) list.prepend(...order);
+  }
   const words = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   let count = 0;
   for (const group of groups) {
