@@ -20,6 +20,7 @@ const publications = defineCollection({
     isCorrespondingAuthor: z.boolean().optional(),
     venue: z.string(),
     type: z.enum(["Journal", "Conference", "Preprint", "Report"]),
+    status: z.literal("Accepted").optional(),
     preprintUrl: z.string().url().optional(),
     pdfUrl: z.string().url().optional(),
     pdfVersion: z.enum(["Preprint", "Library copy", "Author manuscript", "Published version"]).optional(),
@@ -35,9 +36,12 @@ const publications = defineCollection({
     pages: z.string().optional(),
     articleNumber: z.string().optional(),
     date: z.string(),
-    externalUrl: z.string().url(),
+    externalUrl: z.string().url().optional(),
     description: z.string().optional(),
     tags: z.array(z.string()).default([]),
+  }).refine(data => data.externalUrl !== undefined || data.status === "Accepted", {
+    message: "An external URL is required unless the paper is awaiting publication.",
+    path: ["externalUrl"],
   }),
 });
 

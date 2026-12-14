@@ -19,8 +19,9 @@ const [bio] = await getCollection("bio");
 const { Content } = await render(bio);
 const { name, chineseName, institution } = bio.data;
 const works = (await getCollection("publications")).sort(newestFirst);
-const news = works.filter(w => w.data.news);
+const news = works.filter(w => w.data.news).sort((a, b) => b.data.date.localeCompare(a.data.date));
 const cnHeadlines: Record<string, string> = {
+  rgvts: "RGVTS 获 AAAI 2027 录用",
   prodream: "ProDream 在线发表于 Pattern Recognition，研究如何用世界模型为自动驾驶生成高风险场景。",
   latentguard: "LatentGuard 获 IJCAI–ECAI 人工智能安全研讨会最佳学生论文奖。",
   scenge: "自动驾驶安全关键场景生成研究 ScenGE 发表于 AAAI。",
@@ -29,6 +30,12 @@ const cnHeadlines: Record<string, string> = {
   "marl-robustness": "合作多智能体强化学习的鲁棒性与韧性研究发表于 NeurIPS。",
 };
 const headline = (w: typeof works[number]) => (zh && cnHeadlines[w.id]) || w.data.news;
+const newsDetails: Record<string, string> = {
+  rgvts: t(
+    "RGVTS 在推理时根据有害内容的类型，分别调整视觉语言大模型的视觉和文本表征。在 MM-TOXIC-QA 测试中，模型的有毒回答率从 52.00% 降至 0.24%。",
+    "At inference time, RGVTS identifies the type of toxicity and steers visual and textual representations in large vision-language models separately. On MM-TOXIC-QA, it reduced the toxic response rate from 52.00% to 0.24%."
+  ),
+};
 const month = (date: string) => new Intl.DateTimeFormat(t("zh-CN","en"), { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(date));
 const contact = SOCIALS.find(s => s.label === "Email")!;
 const directions = [
@@ -99,9 +106,13 @@ const nav = [["news", t("新闻","News")], ["research", t("研究","Research")],
         <div class="folio-heading"><h2>{t("新闻动态","News")}</h2></div>
         <div class="headlines">{news.slice(0,3).map(w => <article>
           <time datetime={w.data.date}>{month(w.data.date)}</time><h3>{headline(w)}</h3>
-          <a href={w.data.externalUrl} target="_blank" rel="noopener noreferrer">{t("论文","Paper")} →</a>
+          {newsDetails[w.id] && <p>{newsDetails[w.id]}</p>}
+          {w.data.externalUrl && <a href={w.data.externalUrl} target="_blank" rel="noopener noreferrer">{t("论文","Paper")} →</a>}
         </article>)}</div>
-        {news.length > 3 && <details class="news-archive"><summary>{t("更早的动态","Earlier updates")}</summary><ul>{news.slice(3).map(w => <li><time datetime={w.data.date}>{month(w.data.date)}</time><a href={w.data.externalUrl} target="_blank" rel="noopener noreferrer">{headline(w)} ↗</a></li>)}</ul></details>}
+        {news.length > 3 && <details class="news-archive"><summary>{t("更早的动态","Earlier updates")}</summary><ul>{news.slice(3).map(w => <li>
+          <time datetime={w.data.date}>{month(w.data.date)}</time>
+          {w.data.externalUrl ? <a href={w.data.externalUrl} target="_blank" rel="noopener noreferrer">{headline(w)} ↗</a> : <span>{headline(w)}</span>}
+        </li>)}</ul></details>}
       </div></section>
       <section class="folio-section" id="honors" aria-labelledby="honors-title"><div class="folio-width">
         <div class="folio-heading"><h2 id="honors-title">{t("获奖","Honors")}</h2></div>

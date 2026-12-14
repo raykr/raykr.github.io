@@ -12,7 +12,7 @@ export function references(data: Publication["data"]) {
   const fullNames = new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(names);
   const firstSurname = names[0].split(/\s+/).at(-1);
   const shortNames = names.length > 1 ? `${firstSurname} et al.` : names[0];
-  const arxiv = data.externalUrl.match(/^https?:\/\/arxiv\.org\/abs\/([^?#/]+)/);
+  const arxiv = data.externalUrl?.match(/^https?:\/\/arxiv\.org\/abs\/([^?#/]+)/);
   let source = data.venue;
   if (data.type === "Conference") source = `in ${data.booktitle ?? data.venue}`;
   if (arxiv) source = `arXiv:${arxiv[1]}`;
@@ -24,6 +24,7 @@ export function references(data: Publication["data"]) {
   if (data.number) details.push(`no. ${data.number}`);
   if (data.pages) details.push(`${/[-–]/.test(data.pages) ? "pp." : "p."} ${data.pages.replace(/-+/g, "–")}`);
   details.push(String(year));
+  if (data.status === "Accepted") details.push("accepted for publication");
   if (data.articleNumber) details.push(`Art. no. ${data.articleNumber}`);
   if (data.doi) details.push(`doi: ${data.doi}`);
   const rest = `“${data.title},” ${details.join(", ")}.`;
@@ -53,12 +54,13 @@ export function bibtex({ id, data }: Publication) {
   if (data.pages) fields.pages = data.pages.replace(/(\d)[–-](\d)/g, "$1--$2");
   if (data.articleNumber) fields.eid = data.articleNumber;
   if (data.doi) fields.doi = data.doi;
-  const arxiv = (data.preprintUrl ?? data.externalUrl).match(/arxiv\.org\/abs\/([\d.]+)(?:v\d+)?$/);
+  if (data.status) fields.note = data.status;
+  const arxiv = (data.preprintUrl ?? data.externalUrl)?.match(/arxiv\.org\/abs\/([\d.]+)(?:v\d+)?$/);
   if (arxiv) {
     fields.eprint = arxiv[1];
     fields.archivePrefix = "arXiv";
   }
-  fields.url = data.externalUrl;
+  if (data.externalUrl) fields.url = data.externalUrl;
   const lines = Object.entries(fields).map(([key, value]) => `  ${key} = {${value}}`);
   return `@${kind}{${id},\n${lines.join(",\n")}\n}\n`;
 }

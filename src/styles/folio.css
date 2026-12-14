@@ -64,6 +64,7 @@ html:has(.folio) { scroll-padding-top: 5.5rem; }
 .headlines time::before { content: ""; display: inline-block; width: 1rem; height: 2px; background: currentColor; vertical-align: middle; margin-right: .55rem; }
 .headlines h3 { max-width: 52rem; font: 600 clamp(1.18rem,1.75vw,1.55rem)/1.45 var(--serif); margin: .65rem 0 1rem; }
 .headlines article:first-child h3 { font-size: clamp(1.5rem,2.5vw,2.12rem); }
+.headlines p { max-width: 52rem; margin: 0; color: var(--muted); line-height: 1.7; }
 .headlines a { color: var(--accent); padding: .23rem .7rem; border-radius: 2rem; background: color-mix(in srgb,var(--accent) 8%,transparent); font-size: .84rem; }
 .news-archive { margin-top: 1.4rem; }
 .news-archive summary { color: var(--accent); width: fit-content; }

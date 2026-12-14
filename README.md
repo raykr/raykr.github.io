@@ -16,7 +16,7 @@
 | `isCorrespondingAuthor` | 原文将景宗雷列为通讯作者时填 `true`。作者列表和 IEEE 引文会在姓名后显示上标星号。 |
 | `type`、`venue` | 类型可选 `Journal`、`Conference`、`Preprint`、`Report`。研讨会填 `Conference` 并在 `venue` 中注明。 |
 | `year`、`date` | 年份用于分组，带引号的 ISO 日期用于排序。仅知道月份时可填 `"2025-11"`。 |
-| `externalUrl`、`doi`、`preprintUrl` | 第一项必填，指向期刊、会议或预印本原始页面。后两项按需填写。同一项正式发表后，更新原文件，并用 `preprintUrl` 保留早期版本。 |
+| `status`、`externalUrl`、`doi`、`preprintUrl` | 已录用待发表的论文填 `status: "Accepted"`，可暂时省略 `externalUrl`。正式发表后移除 `status`，填入原文地址 `externalUrl`，按需补充 DOI 和预印本地址。 |
 | `tags`、`description` | 主题标签和可选简介也参与搜索。论文改名时，可把旧题名放入简介。 |
 | `citationYear`、`booktitle`、`volume`、`number`、`pages` | 供 BibTeX 使用。正式引用年份与页面展示年份不同时填写 `citationYear`。 |
 | `pdfUrl`、`pdfVersion` | 全文放在 `public/papers/文件名.pdf` 后，卡片会自动提供本地下载。只有远程全文时填写出版商的 PDF 地址。版本可标为 `Preprint`、`Author manuscript`、`Published version` 或 `Library copy`。 |
