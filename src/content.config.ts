@@ -22,7 +22,7 @@ const publications = defineCollection({
     type: z.enum(["Journal", "Conference", "Preprint", "Report"]),
     preprintUrl: z.string().url().optional(),
     pdfUrl: z.string().url().optional(),
-    pdfVersion: z.enum(["Preprint", "Library copy", "Author manuscript"]).optional(),
+    pdfVersion: z.enum(["Preprint", "Library copy", "Author manuscript", "Published version"]).optional(),
     codeUrl: z.string().url().optional(),
     codeLabel: z.string().optional(),
     doi: z.string().optional(),

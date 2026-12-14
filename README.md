@@ -19,7 +19,7 @@
 | `externalUrl`、`doi`、`preprintUrl` | 第一项必填，指向期刊、会议或预印本原始页面。后两项按需填写。同一项正式发表后，更新原文件，并用 `preprintUrl` 保留早期版本。 |
 | `tags`、`description` | 主题标签和可选简介也参与搜索。论文改名时，可把旧题名放入简介。 |
 | `citationYear`、`booktitle`、`volume`、`number`、`pages` | 供 BibTeX 使用。正式引用年份与页面展示年份不同时填写 `citationYear`。 |
-| `pdfUrl`、`pdfVersion` | 全文放在 `public/papers/文件名.pdf` 后，卡片会自动提供本地下载。只有远程全文时填写出版商的 PDF 地址。版本可标为 `Preprint`、`Author manuscript` 或 `Library copy`。 |
+| `pdfUrl`、`pdfVersion` | 全文放在 `public/papers/文件名.pdf` 后，卡片会自动提供本地下载。只有远程全文时填写出版商的 PDF 地址。版本可标为 `Preprint`、`Author manuscript`、`Published version` 或 `Library copy`。 |
 | `codeUrl`、`codeLabel` | 有公开代码时填写地址，页面会显示 Code 链接。可选说明会在悬停时显示，例如 `Figure code`。 |
 | `articleNumber` | 对使用文章编号的期刊填写此项；页码范围继续填写 `pages`。两种引文使用原文作者署名；简写引文用第一作者的姓和 `et al.`。 |
 | `news` | 可选的一句动态。首页按日期展示最近三条，其余可展开查看。 |
