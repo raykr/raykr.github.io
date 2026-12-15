@@ -6,7 +6,7 @@ import "@fontsource/inter/latin-700.css";
 import "@fontsource/jetbrains-mono/latin-400.css";
 import "../styles/global.css";
 import { SITE } from "../config/site";
-import favicon from "../../images/favicon.ico";
+import favicon from "../../images/favicon.ico?url";
 import ogImage from "../../images/og.png";
 
 interface Props {
@@ -49,7 +49,7 @@ const personSchema = {
     <meta name="description" content={description} />
     <meta name="author" content={SITE.author} />
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
-    <link rel="icon" href={favicon.src} sizes="any" />
+    <link rel="icon" href={favicon} sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256" />
     <link rel="canonical" href={canonicalURL} />
     <title>{pageTitle}</title>
 
